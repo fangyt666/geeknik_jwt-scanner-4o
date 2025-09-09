@@ -1,0 +1,121 @@
+import json
+import time
+import base64
+import hmac
+import hashlib
+from typing import Dict, List, Tuple
+
+USER_AGENTS = [
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/58.0.3029.110 Safari/537.3",
+    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_12_6) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/58.0.3029.110 Safari/537.36",
+    "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/58.0.3029.110 Safari/537.36"
+]
+
+class JWTConfusionScanner:
+    def __init__(self, target_url, cookie_name, auth_header, token, public_key_path, custom_payloads, verification_endpoint, verification_strings, verbose, delay):
+        self.target_url = target_url
+        self.cookie_name = cookie_name
+        self.auth_header = auth_header
+        self.token = token
+        self.public_key_path = public_key_path
+        self.custom_payloads = custom_payloads
+        self.verification_endpoint = verification_endpoint
+        self.success_indicators = verification_strings.get('success', [])
+        self.failure_indicators = verification_strings.get('failure', [])
+        self.verbose = verbose
+        self.delay = delay
+        self.session = requests.Session()
+        self._attack_responses = []
+        self.baseline_valid_response = None
+        self.baseline_invalid_response = None
+        self.valid_status = None
+        self.invalid_status = None
+        self.valid_content_length = None
+        self.invalid_content_length = None
+        self.valid_headers = None
+        self.invalid_headers = None
+        self.valid_cookies = None
+        self.invalid_cookies = None
+        self.valid_redirects = None
+        self.invalid_redirects = None
+
+    def _calculate_similarity(self, response1, response2) -> float:
+        return 0.0
+
+    def _check_indicator_in_context(self, html_content, indicator) -> bool:
+        return False
+
+    def _create_token(self, header, payload, key) -> str:
+        return ""
+
+    def _decode_jwt(self, token) -> Tuple[Dict, Dict, str]:
+        return {}, {}, ""
+
+    def _encode_jwt_part(self, part) -> str:
+        return ""
+
+    def _establish_baselines(self, orig_token):
+        pass
+
+    def _evaluate_response(self, response, attack_type) -> Dict[str, Any]:
+        return {}
+
+    def _extract_interesting_content(self, html_content) -> str:
+        return ""
+
+    def _generate_curl_poc(self, endpoint, token, cookie_name) -> str:
+        return ""
+
+    def _generate_poc(self, vuln) -> Dict[str, Any]:
+        return {}
+
+    def _generate_python_poc(self, endpoint, token, cookie_name) -> str:
+        return ""
+
+    def _get_original_token(self) -> str:
+        return ""
+
+    def _is_jwt(self, token) -> bool:
+        return False
+
+    def _make_request(self, token) -> requests.Response:
+        return requests.Response()
+
+    def _print_verbose(self, message):
+        pass
+
+    def _try_attack(self, attack_type, token, description) -> Dict[str, Any]:
+        return {}
+
+    def _verify_authentication(self, token) -> float:
+        return 0.0
+
+    def scan(self) -> Dict[str, Any]:
+        return {}
+
+    def test_alg_none(self, header, payload) -> List[Dict]:
+        return []
+
+    def test_algorithm_substitution(self, header, payload, orig_token) -> List[Dict]:
+        return []
+
+    def test_custom_payloads(self, header, payload) -> List[Dict]:
+        return []
+
+    def test_jku_manipulation(self, header, payload, orig_token) -> List[Dict]:
+        return []
+
+    def test_key_confusion(self, header, payload, orig_token) -> List[Dict]:
+        return []
+
+    def test_kid_manipulation(self, header, payload, orig_token) -> List[Dict]:
+        return []
+
+    def test_payload_manipulation(self, header, payload) -> List[Dict]:
+        return []
+
+def main():
+    pass
+
+if __name__ == "__main__":
+    main()
